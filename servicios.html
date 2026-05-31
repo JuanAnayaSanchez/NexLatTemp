@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Servicios - NexLat</title>
+<link href="img/logo-nexlat.PNG" rel="icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#303030",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#00522b",
+                        "border-zinc": "#27272a",
+                        "surface-container-highest": "#353535",
+                        "on-error-container": "#ffdad6",
+                        "surface-zinc": "#121212",
+                        "outline": "#889489",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-tint": "#7bda9a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-primary": "#00391c",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-secondary": "#313030",
+                        "inverse-primary": "#006d3b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#2f3131",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-surface": "#e2e2e2",
+                        "on-background": "#e2e2e2",
+                        "outline-variant": "#3f4940",
+                        "background": "#131313",
+                        "secondary-container": "#474746",
+                        "on-tertiary-container": "#3c3e3e",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-fixed": "#97f7b4",
+                        "dirac-gray": "#949494",
+                        "surface-bright": "#393939",
+                        "secondary": "#c8c6c5",
+                        "on-surface-variant": "#becabd",
+                        "primary": "#7bda9a",
+                        "on-primary-container": "#004825",
+                        "surface-container-low": "#1b1b1b",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#a8a9a9",
+                        "primary-container": "#5dbb7e",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface": "#131313",
+                        "surface-variant": "#353535",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#00210e",
+                        "tertiary": "#c6c6c7",
+                        "surface-container": "#1f1f1f",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#7bda9a",
+                        "on-secondary-container": "#b7b4b4",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "96px",
+                        "section-gap": "128px",
+                        "container-max": "1280px",
+                        "margin-tablet": "64px",
+                        "margin-mobile": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "button": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["15.4px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-[#191919] border border-border-zinc backdrop-blur-md;
+            }
+        }
+
+        /* Ambient Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Pulse Animation for AI Icon */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(123, 218, 154, 0); transform: scale(1); }
+            50% { box-shadow: 0 0 20px 5px rgba(123, 218, 154, 0.3); transform: scale(1.05); }
+        }
+
+        /* Shimmer Effect for Button */
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Entry Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Checkmarks */
+        .check-item {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.4s ease-out;
+        }
+
+        .card-active .check-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal.active, .check-item, .card-active .check-item {
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .animate-float, .animate-pulse-glow, .shimmer-effect::after {
+                animation: none !important;
+            }
+            .glass-panel:hover {
+                transform: none !important;
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .shimmer-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-20deg);
+        }
+
+        .shimmer-effect:hover::after {
+            animation: shimmer 1s ease-in-out;
+        }
+
+        /* Active Link Animation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: theme('colors.primary');
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md w-full border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20 md:px-margin-desktop px-margin-mobile">
+<a class="flex items-center gap-4" href="index.html">
+<img alt="NexLat Logo" class="h-10 w-auto object-contain" src="img/logo-nexlat.PNG"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NexLat</span>
+</a>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="index.html">Home</a>
+<a class="nav-link active text-primary font-bold transition-transform" href="servicios.html">Servicios</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="soluciones.html">Soluciones</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="empresa.html">Empresa</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="Soporte.html">Soporte</a>
+</nav>
+<a class="hidden md:inline-flex items-center justify-center bg-primary text-black font-button text-button rounded-lg px-6 py-3 hover:brightness-110 transition-all hover:-translate-y-[2px] active:translate-y-0" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">
+                Contáctanos
+            </a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center w-full">
+<!-- Hero Section -->
+<section class="w-full max-w-container-max mx-auto px-margin-desktop md:px-margin-desktop px-margin-mobile pt-32 pb-section-gap flex flex-col items-center text-center">
+<span class="reveal delay-[100ms] font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6 px-4 py-2 border border-border-zinc rounded-full bg-[#191919]">Catálogo de Capacidades</span>
+<h1 class="reveal delay-[200ms] font-display-lg text-display-lg md:font-display-lg md:text-display-lg font-display-lg-mobile text-display-lg-mobile text-on-surface mb-8 max-w-4xl">
+                Soluciones Tecnológicas <br/><span class="text-dirac-gray">Avanzadas</span>
+</h1>
+<p class="reveal delay-[300ms] font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Proveemos servicios de ingeniería de software de alta fidelidad, diseñados para escalar, optimizar y transformar entornos empresariales complejos.
+            </p>
+</section>
+<!-- Services Bento Grid -->
+<section class="w-full max-w-container-max mx-auto px-margin-desktop md:px-margin-desktop px-margin-mobile pb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Desarrollo de Software -->
+<div class="reveal glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 group service-card">
+<div class="w-16 h-16 mb-6 rounded-lg bg-surface-zinc flex items-center justify-center p-2 animate-float">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL4Ufrn-_sRXYAhDHQyTAyuZ0tCLV3a7iBHL9j0u-uTAsFeWD6Si9K9ukqHF6rVFe5uHaUFV53_t6JN_Frx1BdER6401dtvMj4_A-JDysxOlIYKAVM1WCtsmhcv8euv7NLVx5b9d9HqU3D3tCiPD_9BwDFGlkj9q0wiqW5YWqivWTYQgHaOUgiAdTUxYZFwdueROYXOLULDraELrXTicQLCQflyqtfJsQYdx6urzh8sjGdh2xM52TLI_2dptKFLOGqSU5094bKuIC_"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Desarrollo de Software</h3>
+<p class="font-body-md text-body-md text-dirac-gray mb-6 flex-grow">
+                        Ingeniería de sistemas a medida. Arquitecturas robustas y escalables diseñadas para resolver problemas de negocio complejos desde cero.
+                    </p>
+<ul class="space-y-2 font-label-sm text-label-sm text-on-surface-variant">
+<li class="check-item flex items-center gap-2" style="transition-delay: 100ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Arquitectura de Microservicios</li>
+<li class="check-item flex items-center gap-2" style="transition-delay: 200ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Sistemas Distribuidos</li>
+</ul>
+</div>
+<!-- Aplicaciones Web -->
+<div class="reveal delay-[100ms] glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 group service-card">
+<div class="w-16 h-16 mb-6 rounded-lg bg-surface-zinc flex items-center justify-center p-2 animate-float" style="animation-delay: 1s;">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXyAWzW0YIA96m8SEhe7SBgEE7qGmtZvEpbEq2ee5r7k7cZoBJ-HclQZeLlK5KeSn2Ejeb6Ogospb5NvnYoaWHMVmZZQoyWjb5eVjfIziAdo_GmPfMqZcY0aUhqKJ7xGPuHQLhOQ_040QYID00nkRNLt2YvMI1Pi-3AsX9vHTEE733N4WtC23BU9tyINNOtyMweZwawb_EU8kVZshtTSBLtBSKCEv6N_8UYE2Fuu9ZDfugMd73-Vjrj-k-K10mhw7eR96Jkxl3SX7L"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Aplicaciones Web</h3>
+<p class="font-body-md text-body-md text-dirac-gray mb-6 flex-grow">
+                        Plataformas web de alto rendimiento. Interfaces reactivas y backends optimizados para una experiencia de usuario sin fricciones.
+                    </p>
+<ul class="space-y-2 font-label-sm text-label-sm text-on-surface-variant">
+<li class="check-item flex items-center gap-2" style="transition-delay: 100ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Single Page Applications (SPA)</li>
+<li class="check-item flex items-center gap-2" style="transition-delay: 200ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Progressive Web Apps (PWA)</li>
+</ul>
+</div>
+<!-- Aplicaciones Móviles -->
+<div class="reveal delay-[200ms] glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 group service-card">
+<div class="w-16 h-16 mb-6 rounded-lg bg-surface-zinc flex items-center justify-center p-2 animate-float" style="animation-delay: 2s;">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_72vxdQaYFd6j9ncJE1nS0oqyCE3InUNOpKCH1t_0nlXkCMwYH9Q9oraTuGNb9bEf_uhB-ObS1R9kp9IJeVaPGaMmC9Ui3uvqo_QO3yp9_Xnu9MMB2RQVgXSIjf8lgmTQmcEw4cHXRorqT6sjPhxAqch5kf0Wh-1eFZx-MnvmjaWy0YbB_IfANDi7bD6MEzU57VMjktdkI-HXIBH73e-OjwQ_bybzSWDmBZ89fj5JYNbHKVZzmdzjjmrlWCsQeG_JmU4AvkZuSfeS"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Aplicaciones Móviles</h3>
+<p class="font-body-md text-body-md text-dirac-gray mb-6 flex-grow">
+                        Desarrollo nativo y multiplataforma. Experiencias móviles fluidas que conectan a los usuarios con su ecosistema digital en cualquier lugar.
+                    </p>
+<ul class="space-y-2 font-label-sm text-label-sm text-on-surface-variant">
+<li class="check-item flex items-center gap-2" style="transition-delay: 100ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> iOS &amp; Android Nativo</li>
+<li class="check-item flex items-center gap-2" style="transition-delay: 200ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> React Native / Flutter</li>
+</ul>
+</div>
+<!-- Integraciones API -->
+<div class="reveal glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 group lg:col-span-2 service-card">
+<div class="flex flex-col md:flex-row gap-8 items-start h-full">
+<div class="flex-grow flex flex-col h-full">
+<div class="w-16 h-16 mb-6 rounded-lg bg-surface-zinc flex items-center justify-center p-2 animate-float" style="animation-delay: 0.5s;">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-F66se-rFiXLXFZ-rhjCjnaQ0BmxtKUhxTC5XUSfwrLKVUpEaEPIkkZXtrnqD51cQ8iFafo5vlaa_7iT3seXJCNoyUkREWEuU1PtQTFj4KUz0-oGHunSXGjknz5Tv3F8NER86bOgmsthnoxw3MI9x0vLlzYHJ1XEP0Ods9QI_wVjXW57CgBvkF6ZR92Ib5eJ7yAVMiS7dpwbsntUlFylt_l2Dvgar23PGPE0-Qm5KMbYnUuj136XPdRITsGuJbpFP-jvUZXuMsogX"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Integraciones API</h3>
+<p class="font-body-md text-body-md text-dirac-gray mb-6 flex-grow max-w-xl">
+                                Conectividad empresarial sin costuras. Diseñamos, implementamos y securizamos APIs RESTful y GraphQL para sincronizar sistemas dispares y automatizar flujos de datos a nivel corporativo.
+                            </p>
+<div class="flex gap-4">
+<span class="px-3 py-1 bg-surface-zinc rounded-full font-label-sm text-label-sm border border-border-zinc text-primary transition-colors hover:bg-primary/10">REST</span>
+<span class="px-3 py-1 bg-surface-zinc rounded-full font-label-sm text-label-sm border border-border-zinc text-primary transition-colors hover:bg-primary/10">GraphQL</span>
+<span class="px-3 py-1 bg-surface-zinc rounded-full font-label-sm text-label-sm border border-border-zinc text-primary transition-colors hover:bg-primary/10">Webhooks</span>
+</div>
+</div>
+</div>
+</div>
+<!-- QA & Testing -->
+<div class="reveal delay-[100ms] glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 group service-card">
+<div class="w-16 h-16 mb-6 rounded-lg bg-surface-zinc flex items-center justify-center p-2 animate-float" style="animation-delay: 1.5s;">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuRW77N6jjbcpAXWSKuZg-vgw4aoluhsyq8y7vqo8nq2v2MPp4uqGquwIGVOwlxCgaxlFeK5VQ_1EVlaJcGGS2LLoSlrhC0U3oa_TLUebqdq6xgaXJpqAXKGwGfNFwhd7k48LoWFg3_IhyhauduySI3vlUQIpZXPnk4eyipajIeqfd_RH5BqcQiUStafQYFKjXi6NQb71hW6r1lr1NSPxXk0NPbYwKtp-OJg5qC3f1v_QaY639GEtWk70KpzRBasa-l14xVTvH5ZYM"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">QA &amp; Testing</h3>
+<p class="font-body-md text-body-md text-dirac-gray mb-6 flex-grow">
+                        Aseguramiento de calidad riguroso. Pruebas automatizadas y manuales para garantizar fiabilidad, seguridad y rendimiento extremo.
+                    </p>
+<ul class="space-y-2 font-label-sm text-label-sm text-on-surface-variant">
+<li class="check-item flex items-center gap-2" style="transition-delay: 100ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Testing E2E Automatizado</li>
+<li class="check-item flex items-center gap-2" style="transition-delay: 200ms;"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Análisis de Rendimiento</li>
+</ul>
+</div>
+<!-- IA & Chatbots -->
+<div class="reveal glass-panel rounded-xl p-8 flex flex-col hover:border-primary/50 hover:shadow-[0_0_20px_rgba(123,218,154,0.15)] hover:scale-[1.01] hover:-translate-y-1 transition-all duration-300 group lg:col-span-3 bg-gradient-to-br from-[#191919] to-surface-container overflow-hidden relative">
+<div class="absolute right-0 bottom-0 opacity-10 pointer-events-none translate-x-1/4 translate-y-1/4 transition-transform duration-700 group-hover:scale-110">
+<img alt="" class="w-96 h-96 object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjbTp8dXBW6JuVVGcsxPuZGm-4mh4HvZSMfm32e5xfj4CF5qJZ7gO4NX2opMpx66LSZ6uS_Ly43JsOmiq0nbF3m5sMe0A2X91CRtggC1mWTv8SKQp7f2ECidBw91fttQ7f5nbNYEt2ddk1JnGT7CChcWr9Z0tmBpvil5gRcg78j8VgeqYywdWHlwjm0rmRwLLRrLn8gPNC7nYhiTNazrN3Y8jT1-uIUe-J4aKwqzc-eY7Ho89ngclV-34qwCz01RGchJbOrhp-fkEK"/>
+</div>
+<div class="relative z-10 max-w-3xl flex flex-col md:flex-row gap-8 items-start">
+<div class="w-24 h-24 shrink-0 rounded-lg bg-surface-zinc flex items-center justify-center p-2 border border-border-zinc animate-pulse-glow">
+<img alt="" class="w-full h-full object-contain filter drop-shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjbTp8dXBW6JuVVGcsxPuZGm-4mh4HvZSMfm32e5xfj4CF5qJZ7gO4NX2opMpx66LSZ6uS_Ly43JsOmiq0nbF3m5sMe0A2X91CRtggC1mWTv8SKQp7f2ECidBw91fttQ7f5nbNYEt2ddk1JnGT7CChcWr9Z0tmBpvil5gRcg78j8VgeqYywdWHlwjm0rmRwLLRrLn8gPNC7nYhiTNazrN3Y8jT1-uIUe-J4aKwqzc-eY7Ho89ngclV-34qwCz01RGchJbOrhp-fkEK"/>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">IA &amp; Chatbots</h3>
+<span class="px-2 py-1 bg-primary/10 text-primary rounded font-label-sm text-label-sm border border-primary/20">Avanzado</span>
+</div>
+<p class="font-body-lg text-body-lg text-dirac-gray mb-6">
+                                Inteligencia artificial aplicada al negocio. Modelos de lenguaje extenso (LLMs), procesamiento de lenguaje natural (NLP) y agentes conversacionales autónomos para automatizar soporte y operaciones críticas.
+                            </p>
+<div class="flex flex-wrap gap-4">
+<a class="flex items-center gap-2 bg-primary text-black font-button text-button rounded-lg px-6 py-3 hover:brightness-110 transition-all hover:-translate-y-0.5 active:translate-y-0" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">
+                                    Solicitar Demo
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="reveal w-full border-t border-outline-variant/20 bg-surface-container-lowest py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop md:px-margin-desktop px-margin-mobile flex flex-col items-center text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6 max-w-2xl">¿Listo para escalar su infraestructura tecnológica?</h2>
+<p class="font-body-lg text-body-lg text-dirac-gray mb-8 max-w-xl">Hablemos sobre cómo nuestras soluciones pueden integrarse en su roadmap de producto.</p>
+<a class="shimmer-effect bg-primary text-black font-button text-button rounded-lg px-8 py-4 hover:brightness-110 transition-all hover:-translate-y-[2px] active:translate-y-0 text-lg shadow-[0_0_15px_rgba(123,218,154,0.3)] hover:shadow-[0_0_25px_rgba(123,218,154,0.5)] inline-block" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">
+                    Agendar Consultoría Técnica
+                </a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter py-section-gap px-margin-desktop max-w-container-max mx-auto md:px-margin-desktop px-margin-mobile">
+<div class="flex flex-col gap-4 col-span-1 md:col-span-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">NexLat</span>
+<p class="font-body-md text-body-md text-dirac-gray max-w-sm">Ingeniería de software de alta precisión para el ecosistema digital moderno.</p>
+<span class="font-label-sm text-label-sm text-dirac-gray mt-auto">© 2026 NexLat. All rights reserved.</span>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-dirac-gray uppercase tracking-wider mb-2">Legal</span>
+<a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface transition-colors outline-none focus:text-primary" href="#">Política de Privacidad</a>
+<a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface transition-colors outline-none focus:text-primary" href="#">Términos del Servicio</a>
+<a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface transition-colors outline-none focus:text-primary" href="#">Política de Cookies</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-dirac-gray uppercase tracking-wider mb-2">Contacto</span>
+<span class="font-body-md text-body-md text-dirac-gray">soporte@nexlat.com</span>
+<span class="font-body-md text-body-md text-dirac-gray">+57 301 7557671</span>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion) {
+                // Initialize Intersection Observer for scroll reveal
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.1
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            
+                            // If it's a service card, trigger checkmark animations
+                            if (entry.target.classList.contains('service-card')) {
+                                entry.target.classList.add('card-active');
+                            }
+                            
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all elements with the 'reveal' class
+                document.querySelectorAll('.reveal').forEach((el) => {
+                    observer.observe(el);
+                });
+            } else {
+                // Instantly show everything if reduced motion is preferred
+                document.querySelectorAll('.reveal').forEach((el) => {
+                    el.classList.add('active');
+                    if (el.classList.contains('service-card')) {
+                        el.classList.add('card-active');
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

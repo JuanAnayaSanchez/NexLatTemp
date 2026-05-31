@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexLat - Innovación Tecnológica</title>
+<link href="img/logo-nexlat.PNG" rel="icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#006d3b",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-tint": "#7bda9a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "primary-container": "#5dbb7e",
+                        "primary-fixed": "#97f7b4",
+                        "border-zinc": "#27272a",
+                        "on-surface": "#e2e2e2",
+                        "outline-variant": "#3f4940",
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-low": "#1b1b1b",
+                        "on-background": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-container": "#1f1f1f",
+                        "on-surface-variant": "#becabd",
+                        "error": "#ffb4ab",
+                        "surface-zinc": "#121212",
+                        "on-primary-fixed": "#00210e",
+                        "on-primary": "#00391c",
+                        "on-secondary": "#313030",
+                        "on-tertiary": "#2f3131",
+                        "background": "#131313",
+                        "primary": "#7bda9a",
+                        "on-tertiary-container": "#3c3e3e",
+                        "surface-variant": "#353535",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "outline": "#889489",
+                        "secondary": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#c6c6c7",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-highest": "#353535",
+                        "primary-fixed-dim": "#7bda9a",
+                        "on-primary-container": "#004825",
+                        "tertiary-container": "#a8a9a9",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#303030",
+                        "secondary-container": "#474746",
+                        "error-container": "#93000a",
+                        "surface-bright": "#393939",
+                        "dirac-gray": "#949494",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed-variant": "#00522b",
+                        "inverse-surface": "#e2e2e2",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "unit": "8px",
+                        "margin-desktop": "96px",
+                        "container-max": "1280px",
+                        "margin-tablet": "64px",
+                        "margin-mobile": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "button": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button": ["15.4px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    },
+                    "animation": {
+                        "fade-in-up": "fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                        "pulse-slow": "pulseSlow 8s ease-in-out infinite",
+                        "float": "float 6s ease-in-out infinite",
+                        "shimmer": "shimmer 2s infinite linear"
+                    },
+                    "keyframes": {
+                        "fadeInUp": {
+                            "0%": { opacity: 0, transform: "translateY(30px)" },
+                            "100%": { opacity: 1, transform: "translateY(0)" }
+                        },
+                        "pulseSlow": {
+                            "0%, 100%": { transform: "scale(1) translate(-50%, -50%)", opacity: 0.05 },
+                            "50%": { transform: "scale(1.1) translate(-45%, -45%)", opacity: 0.1 }
+                        },
+                        "float": {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-10px)" }
+                        },
+                        "shimmer": {
+                            "0%": { transform: "translateX(-100%)" },
+                            "100%": { transform: "translateX(100%)" }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(25, 25, 25, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(39, 39, 42, 0.5);
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .delay-100 { animation-delay: 100ms; }
+            .delay-200 { animation-delay: 200ms; }
+            .delay-300 { animation-delay: 300ms; }
+            .delay-400 { animation-delay: 400ms; }
+        }
+
+        /* Nav link hover underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: theme('colors.primary');
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link-active::after {
+            width: 100%;
+        }
+
+        /* Card Shimmer */
+        .group:hover .shimmer-overlay {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<a class="flex items-center gap-4" href="index.html">
+<img alt="NexLat Logo" class="h-10 w-auto object-contain" src="img/logo-nexlat.PNG"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NexLat</span>
+</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="nav-link nav-link-active text-primary font-bold font-headline-md text-headline-md hover:text-primary transition-colors duration-200" href="index.html">Home</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="servicios.html">Servicios</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="soluciones.html">Soluciones</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="empresa.html">Empresa</a>
+<a class="nav-link text-on-surface/60 font-body-md hover:text-on-surface transition-colors duration-200" href="Soporte.html">Soporte</a>
+</div>
+<a class="hidden md:block bg-primary text-on-primary font-button text-button px-6 py-3 rounded-lg hover:bg-primary-fixed hover:scale-105 active:scale-95 transition-all duration-300 relative overflow-hidden group" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">
+<span class="relative z-10">Contáctanos</span>
+<div class="absolute inset-0 h-full w-0 bg-white/20 z-0 group-hover:w-full transition-all duration-500 ease-out"></div>
+</a>
+<button class="md:hidden text-on-surface"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span></button>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative flex flex-col items-center justify-center min-h-[80vh] text-center">
+<!-- Abstract Background Element -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center">
+<div class="w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse-slow origin-center"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center max-w-4xl">
+<span class="opacity-0 animate-fade-in-up font-label-sm text-label-sm text-dirac-gray uppercase tracking-widest mb-6 border border-border-zinc px-4 py-2 rounded-full bg-surface-container-low hover:border-primary/50 transition-colors cursor-default">Innovación sin límites</span>
+<h1 class="opacity-0 animate-fade-in-up delay-100 font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-8 leading-tight">
+                Ingeniería de Software para el <span class="text-primary inline-block hover:scale-105 transition-transform duration-300">Futuro Digital</span>
+</h1>
+<p class="opacity-0 animate-fade-in-up delay-200 font-body-lg text-body-lg text-dirac-gray mb-12 max-w-2xl">
+                Diseñamos y construimos ecosistemas tecnológicos escalables. Desde aplicaciones web de alto rendimiento hasta integraciones complejas de IA, transformamos tu visión en realidad con precisión técnica.
+            </p>
+<div class="opacity-0 animate-fade-in-up delay-300 flex gap-4">
+<a class="bg-primary text-on-primary font-button text-button px-8 py-4 rounded-lg hover:bg-primary-fixed hover:scale-105 hover:shadow-[0_0_30px_rgba(123,218,154,0.3)] active:scale-95 transition-all duration-300 relative overflow-hidden group inline-block" href="servicios.html">
+<span class="relative z-10">Explorar Servicios</span>
+<div class="absolute inset-0 h-full w-0 bg-white/20 z-0 group-hover:w-full transition-all duration-500 ease-out"></div>
+</a>
+<a class="bg-transparent border border-border-zinc text-on-surface font-button text-button px-8 py-4 rounded-lg hover:bg-surface-container-high hover:border-primary/30 hover:scale-105 active:scale-95 transition-all duration-300 inline-block" href="soluciones.html">Conocer Más</a>
+</div>
+</div>
+</main>
+<!-- Services Grid (Bento Style) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="reveal mb-16 flex flex-col md:flex-row justify-between items-end gap-8 border-b border-border-zinc pb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-4">Arquitectura de Soluciones</h2>
+<p class="font-body-md text-body-md text-dirac-gray max-w-xl">Nuestra suite de servicios abarca todo el ciclo de vida del desarrollo, asegurando calidad, rendimiento y escalabilidad en cada entrega.</p>
+</div>
+<a class="text-primary font-button text-button flex items-center gap-2 hover:translate-x-2 transition-transform duration-300 group" href="servicios.html">Ver todos los servicios <span class="material-symbols-outlined group-hover:animate-pulse">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter auto-rows-[300px]">
+<!-- IA & Chatbots (Large Span) -->
+<div class="reveal glass-card rounded-xl p-8 flex flex-col justify-between group md:col-span-2 relative overflow-hidden hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer z-0 pointer-events-none"></div>
+<div class="relative z-10">
+<span class="inline-block bg-primary/10 text-primary font-label-sm text-label-sm px-3 py-1 rounded-full mb-4 group-hover:bg-primary/20 transition-colors">Vanguardia</span>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors duration-300">IA &amp; Chatbots</h3>
+<p class="font-body-md text-body-md text-dirac-gray max-w-md">Integración de modelos de lenguaje avanzados y agentes conversacionales para automatizar procesos y elevar la experiencia del usuario.</p>
+</div>
+<img alt="IA y Chatbots" class="absolute -bottom-10 -right-10 w-64 h-auto opacity-50 group-hover:scale-110 group-hover:-translate-y-4 transition-all duration-700 mix-blend-screen animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjbTp8dXBW6JuVVGcsxPuZGm-4mh4HvZSMfm32e5xfj4CF5qJZ7gO4NX2opMpx66LSZ6uS_Ly43JsOmiq0nbF3m5sMe0A2X91CRtggC1mWTv8SKQp7f2ECidBw91fttQ7f5nbNYEt2ddk1JnGT7CChcWr9Z0tmBpvil5gRcg78j8VgeqYywdWHlwjm0rmRwLLRrLn8gPNC7nYhiTNazrN3Y8jT1-uIUe-J4aKwqzc-eY7Ho89ngclV-34qwCz01RGchJbOrhp-fkEK"/>
+</div>
+<!-- Desarrollo de Software -->
+<div class="reveal delay-100 bg-surface-container-low border border-border-zinc rounded-xl p-8 flex flex-col justify-between group hover:border-primary/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-surface-container mb-6 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<img alt="Desarrollo de Software" class="w-10 h-10 object-contain group-hover:animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL4Ufrn-_sRXYAhDHQyTAyuZ0tCLV3a7iBHL9j0u-uTAsFeWD6Si9K9ukqHF6rVFe5uHaUFV53_t6JN_Frx1BdER6401dtvMj4_A-JDysxOlIYKAVM1WCtsmhcv8euv7NLVx5b9d9HqU3D3tCiPD_9BwDFGlkj9q0wiqW5YWqivWTYQgHaOUgiAdTUxYZFwdueROYXOLULDraELrXTicQLCQflyqtfJsQYdx6urzh8sjGdh2xM52TLI_2dptKFLOGqSU5094bKuIC_"/>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors duration-300">Desarrollo de Software</h3>
+<p class="font-body-md text-body-md text-dirac-gray">Soluciones a medida con arquitecturas robustas y código limpio.</p>
+</div>
+</div>
+<!-- Aplicaciones Web -->
+<div class="reveal bg-surface-container-low border border-border-zinc rounded-xl p-8 flex flex-col justify-between group hover:border-primary/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-surface-container mb-6 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<img alt="Aplicaciones Web" class="w-10 h-10 object-contain group-hover:animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXyAWzW0YIA96m8SEhe7SBgEE7qGmtZvEpbEq2ee5r7k7cZoBJ-HclQZeLlK5KeSn2Ejeb6Ogospb5NvnYoaWHMVmZZQoyWjb5eVjfIziAdo_GmPfMqZcY0aUhqKJ7xGPuHQLhOQ_040QYID00nkRNLt2YvMI1Pi-3AsX9vHTEE733N4WtC23BU9tyINNOtyMweZwawb_EU8kVZshtTSBLtBSKCEv6N_8UYE2Fuu9ZDfugMd73-Vjrj-k-K10mhw7eR96Jkxl3SX7L"/>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors duration-300">Aplicaciones Web</h3>
+<p class="font-body-md text-body-md text-dirac-gray">Plataformas web reactivas, rápidas y optimizadas para SEO.</p>
+</div>
+</div>
+<!-- Aplicaciones Móviles -->
+<div class="reveal delay-100 bg-surface-container-low border border-border-zinc rounded-xl p-8 flex flex-col justify-between group hover:border-primary/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-surface-container mb-6 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<img alt="Aplicaciones Móviles" class="w-10 h-10 object-contain group-hover:animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_72vxdQaYFd6j9ncJE1nS0oqyCE3InUNOpKCH1t_0nlXkCMwYH9Q9oraTuGNb9bEf_uhB-ObS1R9kp9IJeVaPGaMmC9Ui3uvqo_QO3yp9_Xnu9MMB2RQVgXSIjf8lgmTQmcEw4cHXRorqT6sjPhxAqch5kf0Wh-1eFZx-MnvmjaWy0YbB_IfANDi7bD6MEzU57VMjktdkI-HXIBH73e-OjwQ_bybzSWDmBZ89fj5JYNbHKVZzmdzjjmrlWCsQeG_JmU4AvkZuSfeS"/>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors duration-300">Aplicaciones Móviles</h3>
+<p class="font-body-md text-body-md text-dirac-gray">Experiencias nativas y multiplataforma fluidas para iOS y Android.</p>
+</div>
+</div>
+<!-- Integraciones API & QA (Split) -->
+<div class="reveal delay-200 md:col-span-1 flex flex-col gap-gutter">
+<div class="flex-1 bg-surface-container-low border border-border-zinc rounded-xl p-6 flex items-center gap-4 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer group">
+<img alt="Integraciones API" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-F66se-rFiXLXFZ-rhjCjnaQ0BmxtKUhxTC5XUSfwrLKVUpEaEPIkkZXtrnqD51cQ8iFafo5vlaa_7iT3seXJCNoyUkREWEuU1PtQTFj4KUz0-oGHunSXGjknz5Tv3F8NER86bOgmsthnoxw3MI9x0vLlzYHJ1XEP0Ods9QI_wVjXW57CgBvkF6ZR92Ib5eJ7yAVMiS7dpwbsntUlFylt_l2Dvgar23PGPE0-Qm5KMbYnUuj136XPdRITsGuJbpFP-jvUZXuMsogX"/>
+<div>
+<h3 class="font-button text-button group-hover:text-primary transition-colors duration-300">Integraciones API</h3>
+<span class="font-label-sm text-label-sm text-dirac-gray">Conectividad fluida</span>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low border border-border-zinc rounded-xl p-6 flex items-center gap-4 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer group">
+<img alt="QA &amp; Testing" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuRW77N6jjbcpAXWSKuZg-vgw4aoluhsyq8y7vqo8nq2v2MPp4uqGquwIGVOwlxCgaxlFeK5VQ_1EVlaJcGGS2LLoSlrhC0U3oa_TLUebqdq6xgaXJpqAXKGwGfNFwhd7k48LoWFg3_IhyhauduySI3vlUQIpZXPnk4eyipajIeqfd_RH5BqcQiUStafQYFKjXi6NQb71hW6r1lr1NSPxXk0NPbYwKtp-OJg5qC3f1v_QaY639GEtWk70KpzRBasa-l14xVTvH5ZYM"/>
+<div>
+<h3 class="font-button text-button group-hover:text-primary transition-colors duration-300">QA &amp; Testing</h3>
+<span class="font-label-sm text-label-sm text-dirac-gray">Garantía de calidad</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 pt-16 pb-8">
+<div class="reveal grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16">
+<div class="col-span-1 md:col-span-2">
+<span class="font-headline-md text-headline-md font-bold text-primary block mb-6">NexLat</span>
+<p class="font-body-md text-body-md text-dirac-gray max-w-sm mb-6">Ingeniería de software de precisión para empresas que buscan liderar en la era digital.</p>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">Legal</h4>
+<ul class="flex flex-col gap-3">
+<li><a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface hover:translate-x-1 inline-block transition-all focus:outline-none focus:text-primary" href="#">Política de Privacidad</a></li>
+<li><a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface hover:translate-x-1 inline-block transition-all focus:outline-none focus:text-primary" href="#">Términos del Servicio</a></li>
+<li><a class="font-body-md text-body-md text-dirac-gray hover:text-on-surface hover:translate-x-1 inline-block transition-all focus:outline-none focus:text-primary" href="#">Política de Cookies</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">Contacto</h4>
+<ul class="flex flex-col gap-3">
+<li class="font-body-md text-body-md text-dirac-gray hover:text-primary transition-colors cursor-pointer">hello@nexlat.com</li>
+<li class="font-body-md text-body-md text-dirac-gray hover:text-primary transition-colors cursor-pointer">+57 301 7557671</li>
+</ul>
+</div>
+</div>
+<div class="text-center font-label-sm text-label-sm text-dirac-gray border-t border-border-zinc pt-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            © 2026 NexLat. All rights reserved.
+        </div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Intersection Observer for Scroll Reveal
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Optional: animate only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+</body></html>
