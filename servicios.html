@@ -238,11 +238,21 @@
 <a class="hidden md:inline-flex items-center justify-center bg-primary text-black font-button text-button rounded-lg px-6 py-3 hover:brightness-110 transition-all hover:-translate-y-[2px] active:translate-y-0" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">
                 Contáctanos
             </a>
-<button class="md:hidden text-primary">
+<button class="md:hidden text-primary mobile-menu-toggle">
 <span class="material-symbols-outlined">menu</span>
 </button>
 </div>
 </header>
+<!-- Mobile Menu -->
+<div class="fixed inset-0 z-40 bg-background/95 backdrop-blur-md hidden md:hidden" id="mobile-menu">
+<div class="flex flex-col items-center justify-center h-full gap-8">
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="servicios.html">Servicios</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="soluciones.html">Soluciones</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="empresa.html">Empresa</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="Soporte.html">Soporte</a>
+</div>
+</div>
 <main class="flex-grow flex flex-col items-center w-full">
 <!-- Hero Section -->
 <section class="w-full max-w-container-max mx-auto px-margin-desktop md:px-margin-desktop px-margin-mobile pt-32 pb-section-gap flex flex-col items-center text-center">
@@ -429,6 +439,18 @@
                     if (el.classList.contains('service-card')) {
                         el.classList.add('card-active');
                     }
+                });
+            }
+
+            // Mobile menu toggle
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
                 });
             }
         });

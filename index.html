@@ -198,9 +198,19 @@
 <span class="relative z-10">Contáctanos</span>
 <div class="absolute inset-0 h-full w-0 bg-white/20 z-0 group-hover:w-full transition-all duration-500 ease-out"></div>
 </a>
-<button class="md:hidden text-on-surface"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span></button>
+<button class="md:hidden text-on-surface mobile-menu-toggle"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span></button>
 </div>
 </nav>
+<!-- Mobile Menu -->
+<div class="fixed inset-0 z-40 bg-background/95 backdrop-blur-md hidden md:hidden" id="mobile-menu">
+<div class="flex flex-col items-center justify-center h-full gap-8">
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="servicios.html">Servicios</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="soluciones.html">Soluciones</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="empresa.html">Empresa</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="Soporte.html">Soporte</a>
+</div>
+</div>
 <!-- Hero Section -->
 <main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative flex flex-col items-center justify-center min-h-[80vh] text-center">
 <!-- Abstract Background Element -->
@@ -344,6 +354,18 @@
         document.querySelectorAll('.reveal').forEach(el => {
             observer.observe(el);
         });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
     });
 </script>
 </body></html>

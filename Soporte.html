@@ -292,11 +292,21 @@
 <a class="text-primary font-bold border-b-2 border-primary pb-1 scale-95 hover:text-primary transition-colors duration-200" href="Soporte.html">Soporte</a>
 </div>
 <a class="bg-primary text-on-primary font-button text-button px-6 py-3 rounded-lg hover:brightness-110 transition-all hidden md:block hover:shadow-[0_0_15px_rgba(123,218,154,0.3)] active:scale-95" href="https://wa.me/573017557671" target="_blank" rel="noopener noreferrer">Contáctanos</a>
-<button class="md:hidden text-primary hover:opacity-80 transition-opacity">
+<button class="md:hidden text-primary hover:opacity-80 transition-opacity mobile-menu-toggle">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
 </div>
 </nav>
+<!-- Mobile Menu -->
+<div class="fixed inset-0 z-40 bg-background/95 backdrop-blur-md hidden md:hidden" id="mobile-menu">
+<div class="flex flex-col items-center justify-center h-full gap-8">
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="servicios.html">Servicios</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="soluciones.html">Soluciones</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="empresa.html">Empresa</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="Soporte.html">Soporte</a>
+</div>
+</div>
 <!-- Main Content -->
 <main class="flex-grow flex flex-col pt-margin-tablet md:pt-margin-desktop pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full gap-section-gap">
 <!-- Hero Section -->
@@ -415,6 +425,18 @@
         scrollElements.forEach(el => {
             observer.observe(el);
         });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
     });
 </script>
 </body></html>

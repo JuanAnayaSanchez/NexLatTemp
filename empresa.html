@@ -269,11 +269,21 @@
                 </a>
 </div>
 <!-- Mobile Menu Toggle (Decorative) -->
-<button class="md:hidden text-on-surface hover:text-primary transition-colors">
+<button class="md:hidden text-on-surface hover:text-primary transition-colors mobile-menu-toggle">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
 </div>
 </nav>
+<!-- Mobile Menu -->
+<div class="fixed inset-0 z-40 bg-background/95 backdrop-blur-md hidden md:hidden" id="mobile-menu">
+<div class="flex flex-col items-center justify-center h-full gap-8">
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="servicios.html">Servicios</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="soluciones.html">Soluciones</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="empresa.html">Empresa</a>
+<a class="text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" href="Soporte.html">Soporte</a>
+</div>
+</div>
 <!-- Main Content Canvas -->
 <main class="flex-grow flex flex-col items-center w-full overflow-hidden">
 <!-- Hero Section -->
@@ -464,6 +474,18 @@
                          child.style.animation = 'none';
                      });
                 }
+            }
+
+            // Mobile menu toggle
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
             }
         });
     </script>
